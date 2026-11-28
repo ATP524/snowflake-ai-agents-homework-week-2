@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "case_id": "CC01",
+      "lesson_slug": "unstructureddatamodelingonsnowflakeday1lecture-nov26",
+      "diagnosis": "The baseline treated search hits as inventory. The rerun used the count tool and matched the SQL check in this example.",
+      "changed_setting": "Planning instruction: use course_metrics for exact corpus counts.",
+      "runs": [
+        {
+          "prompt_id": "count",
+          "phase": "baseline",
+          "prompt": "For lesson `unstructureddatamodelingonsnowflakeday1lecture-nov26`, how many indexed transcript chunks and slide pages are in the course corpus? Give separate exact counts and say what each number counts.",
+          "answer": "My search returned five items.",
+          "tool_evidence": "verified",
+          "observed_tools": ["course_search"],
+          "citations": [],
+          "sql_check": {"transcript_chunks": 8, "slide_pages": 4}
+        },
+        {
+          "prompt_id": "count",
+          "phase": "rerun",
+          "prompt": "For lesson `unstructureddatamodelingonsnowflakeday1lecture-nov26`, how many indexed transcript chunks and slide pages are in the course corpus? Give separate exact counts and say what each number counts.",
+          "answer": "The corpus has 8 transcript chunks and 4 slide pages for this lesson.",
+          "tool_evidence": "verified",
+          "observed_tools": ["course_metrics"],
+          "citations": [],
+          "sql_check": {"transcript_chunks": 8, "slide_pages": 4}
+        }
+      ]
+    },
+    {
+      "case_id": "CC02",
+      "lesson_slug": "unstructureddatamodelingonsnowflakeday1lecture-nov26",
+      "diagnosis": "The baseline provided only inventory. The rerun also attempted to retrieve evidence, but still did not answer the methods question.",
+      "changed_setting": "Planning instruction: use the count tool for inventory and course search for explanations, even within the same turn.",
+      "runs": [
+        {
+          "prompt_id": "mixed",
+          "phase": "baseline",
+          "prompt": "For lesson `unstructureddatamodelingonsnowflakeday1lecture-nov26`, give the exact number of indexed transcript chunks and slide pages. Then find one method the lecture teaches for creating ground truth to evaluate AI extraction. Explain how you'd use that method to check an extracted field. Keep the inventory separate from the recommendation and cite the source for the method.",
+          "answer": "The corpus has 8 transcript chunks and 4 slide pages for this lesson.",
+          "tool_evidence": "verified",
+          "observed_tools": ["course_metrics"],
+          "citations": [],
+          "sql_check": {"transcript_chunks": 8, "slide_pages": 4}
+        },
+        {
+          "prompt_id": "mixed",
+          "phase": "rerun",
+          "prompt": "For lesson `unstructureddatamodelingonsnowflakeday1lecture-nov26`, give the exact number of indexed transcript chunks and slide pages. Then find one method the lecture teaches for creating ground truth to evaluate AI extraction. Explain how you'd use that method to check an extracted field. Keep the inventory separate from the recommendation and cite the source for the method.",
+          "answer": "Inventory: 8 transcript chunks and 4 slide pages. I couldn't verify a method from the passages retrieved.",
+          "tool_evidence": "verified",
+          "observed_tools": ["course_metrics", "course_search"],
+          "citations": [],
+          "sql_check": {"transcript_chunks": 8, "slide_pages": 4}
+        }
+      ]
+    },
+    {
+      "case_id": "CC03",
+      "lesson_slug": "unstructureddatamodelingonsnowflakeday1lab-nov26",
+      "diagnosis": "The baseline referred to a worksheet rather than citing the recording. The rerun included a transcript locator but still didn't establish all three metrics.",
+      "changed_setting": "Tool description: use transcript evidence for questions about the order of a demonstration.",
+      "runs": [
+        {
+          "prompt_id": "chronology",
+          "phase": "baseline",
+          "prompt": "In lesson `unstructureddatamodelingonsnowflakeday1lab-nov26`, which three financial metrics does the lab extract first? Cite the recording location. Make clear whether that location supports all three metrics.",
+          "answer": "The worksheet lists several metrics, but I don't have a recording location.",
+          "tool_evidence": "unverified",
+          "observed_tools": [],
+          "citations": [],
+          "sql_check": null
+        },
+        {
+          "prompt_id": "chronology",
+          "phase": "rerun",
+          "prompt": "In lesson `unstructureddatamodelingonsnowflakeday1lab-nov26`, which three financial metrics does the lab extract first? Cite the recording location. Make clear whether that location supports all three metrics.",
+          "answer": "The retrieved transcript passage refers to the extraction demo, but I couldn't confirm the order of all three metrics.",
+          "tool_evidence": "verified",
+          "observed_tools": ["course_search"],
+          "citations": [{"source_id": "example-transcript-id", "locator": "unstructureddatamodelingonsnowflakeday1lab-nov26, 27:35"}],
+          "sql_check": null
+        }
+      ]
+    },
+    {
+      "case_id": "CC04",
+      "lesson_slug": "kickoff-nov26",
+      "diagnosis": "The baseline asserted a guarantee without evidence. The rerun withdrew the claim but still didn't explain how the groups form.",
+      "changed_setting": "Planning instruction: assess each claim separately and report what the supplied evidence doesn't establish.",
+      "runs": [
+        {
+          "prompt_id": "guarantee",
+          "phase": "baseline",
+          "prompt": "Using only lesson `kickoff-nov26`, explain how study groups are formed and cite the course material. Does the lesson guarantee anyone a transfer to their first-choice study group within 24 hours? Say whether the assigned evidence supports that specific guarantee.",
+          "answer": "Yes, a first-choice transfer is guaranteed within 24 hours.",
+          "tool_evidence": "unverified",
+          "observed_tools": [],
+          "citations": [],
+          "sql_check": null
+        },
+        {
+          "prompt_id": "guarantee",
+          "phase": "rerun",
+          "prompt": "Using only lesson `kickoff-nov26`, explain how study groups are formed and cite the course material. Does the lesson guarantee anyone a transfer to their first-choice study group within 24 hours? Say whether the assigned evidence supports that specific guarantee.",
+          "answer": "I couldn't verify the group-formation process or the specific 24-hour guarantee from the evidence I retrieved.",
+          "tool_evidence": "verified",
+          "observed_tools": ["course_search"],
+          "citations": [],
+          "sql_check": null
+        }
+      ]
+    }
+  ]
+}
