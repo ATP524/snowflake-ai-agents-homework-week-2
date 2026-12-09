@@ -1,0 +1,118 @@
+{
+  "name": "BLOGGING_WRITER_AGENT_FOR_ANNA",
+  "profile": "{\"display_name\":\"blogging_agent_writer_for_anna\",\"avatar\":\"SparklesAgentIcon\"}",
+  "comment": null,
+  "agent_spec": {
+    "models": {
+      "orchestration": "auto"
+    },
+    "orchestration": {},
+    "instructions": {
+      "sample_questions": []
+    },
+    "tools": [
+      {
+        "tool_spec": {
+          "type": "web_search",
+          "name": "Web Search"
+        }
+      },
+      {
+        "tool_spec": {
+          "type": "code_execution",
+          "name": "code_execution"
+        }
+      },
+      {
+        "tool_spec": {
+          "type": "generic",
+          "name": "fetch_course_context",
+          "description": "calls another ai agent to get necessary context we need for the blog",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "research_question": {
+                "description": "find all the context that we need",
+                "type": "string"
+              }
+            },
+            "required": [
+              "research_question"
+            ]
+          }
+        }
+      },
+      {
+        "tool_spec": {
+          "type": "generic",
+          "name": "log_homework_evidence",
+          "description": "Save one reviewed homework run or case summary in my private schema. Call only when I explicitly ask you to log a record. Use RECORD_KIND of run or case and pass one JSON object as a string in EVIDENCE_JSON. Preserve the exact prompt and answer. Use only the counts and tool activity I confirmed. Return the save status; do not submit anything.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "evidence_json": {
+                "type": "string"
+              },
+              "record_kind": {
+                "description": "\n",
+                "type": "string"
+              }
+            },
+            "required": [
+              "evidence_json",
+              "record_kind"
+            ]
+          }
+        }
+      },
+      {
+        "tool_spec": {
+          "type": "generic",
+          "name": "build_homework_packet",
+          "description": "this is the tool that builds the homework and ensures quality checks before build packet of the logger summaries for homework submission"
+        }
+      }
+    ],
+    "skills": [],
+    "mcp_servers": [
+      {
+        "server_spec": {
+          "name": "<%DATABASE%>.<%PRIVATE_SCHEMA%>.DATAEXPERT_MCP"
+        }
+      }
+    ],
+    "tool_resources": {
+      "Web Search": {
+        "max_results": 10
+      },
+      "build_homework_packet": {
+        "execution_environment": {
+          "type": "warehouse",
+          "warehouse": ""
+        },
+        "identifier": "<%DATABASE%>.<%PRIVATE_SCHEMA%>.BUILD_HOMEWORK_PACKET",
+        "name": "BUILD_HOMEWORK_PACKET()",
+        "type": "procedure"
+      },
+      "code_execution": {},
+      "fetch_course_context": {
+        "execution_environment": {
+          "type": "warehouse",
+          "warehouse": ""
+        },
+        "identifier": "<%DATABASE%>.<%PRIVATE_SCHEMA%>.FETCH_COURSE_CONTEXT",
+        "name": "FETCH_COURSE_CONTEXT(VARCHAR)",
+        "type": "procedure"
+      },
+      "log_homework_evidence": {
+        "execution_environment": {
+          "type": "warehouse",
+          "warehouse": ""
+        },
+        "identifier": "<%DATABASE%>.<%PRIVATE_SCHEMA%>.LOG_HOMEWORK_EVIDENCE",
+        "name": "LOG_HOMEWORK_EVIDENCE(VARCHAR, VARCHAR)",
+        "type": "procedure"
+      }
+    }
+  }
+}

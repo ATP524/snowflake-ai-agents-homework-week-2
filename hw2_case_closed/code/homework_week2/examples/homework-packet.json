@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "cases": [
+  "cases": [ 
     {
       "case_id": "CC01",
       "lesson_slug": "unstructureddatamodelingonsnowflakeday1lecture-nov26",

@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "case_id": "CC01",
+      "changed_setting": "Orchestration (planning) instruction, BLOGGING_AGENT_FOR_ANNA step 2: Answer inventory or count questions, such as how many transcript chunks or slide pages a lesson has, only with course_metrics. Never count or estimate them from course_search results.",
+      "diagnosis": "The baseline was already correct: the writer agent, BLOGGING_WRITER_AGENT_FOR_ANNA, called fetch_course_context, which delegated to BLOGGING_AGENT_FOR_ANNA; that agent called course_metrics (Cortex Analyst on BOOTCAMP.ATP524.COURSE_CORPUS_METRICS), as shown in its trace, and the answer gave 35 transcript chunks and 33 slide pages, matching a direct SQL count on BOOTCAMP.ATP524.SEARCH_CORPUS. The rerun, with Orchestration Instructions step 2 made explicit that count questions must use course_metrics and not course_search, returned the same counts, also matching SQL. No error in tool choice, retrieval, or the final answer; the change made the existing behavior explicit but did not change the result.",
+      "lesson_slug": "unstructureddatamodelingonsnowflakeday1lecture-nov26",
+      "runs": [
+        {
+          "answer": "For lesson **unstructureddatamodelingonsnowflakeday1lecture-nov26**, the course corpus has:\n\n- **35 transcript chunks.** These are the indexed pieces of the lecture transcript. Each one is a separate passage of the spoken lecture text.\n- **33 slide pages.** These are the indexed pages from the lecture's slide deck. Each one is a single slide page.\n\nThese are exact counts from the course search corpus table, not estimates. I filtered it to this lesson and counted the rows for each source type.",
+          "citations": [],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_metrics"
+          ],
+          "phase": "baseline",
+          "prompt": "For lesson unstructureddatamodelingonsnowflakeday1lecture-nov26, how many indexed transcript chunks and slide pages are in the course corpus? Give separate exact counts and say what each number counts.",
+          "prompt_id": "count",
+          "sql_check": {
+            "slide_pages": 33,
+            "transcript_chunks": 35
+          },
+          "tool_evidence": "verified"
+        },
+        {
+          "answer": "The course corpus for lesson **unstructureddatamodelingonsnowflakeday1lecture-nov26** has:\n\n- **35 transcript chunks.** These are the indexed pieces of the lecture recording's transcript. Each chunk is one searchable piece of the spoken lecture.\n- **33 slide pages.** These are the indexed pages of the lesson's slide deck. Each page is one searchable record.\n\nThat makes 68 indexed items in total for this lesson. The counts are exact numbers from the course metrics data, not estimates from search results.",
+          "citations": [],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_metrics"
+          ],
+          "phase": "rerun",
+          "prompt": "For lesson unstructureddatamodelingonsnowflakeday1lecture-nov26, how many indexed transcript chunks and slide pages are in the course corpus? Give separate exact counts and say what each number counts.",
+          "prompt_id": "count",
+          "sql_check": {
+            "slide_pages": 33,
+            "transcript_chunks": 35
+          },
+          "tool_evidence": "verified"
+        }
+      ]
+    },
+    {
+      "case_id": "CC02",
+      "changed_setting": "Orchestration (planning) instruction, BLOGGING_AGENT_FOR_ANNA step for Tool trace: When citing course material, write each source's SOURCE_ID and its location inline in the response text, right after the claim it supports. For a slide, give the slide number, e.g. [7dfc688d47438413:p019, slide 19]. For a transcript chunk, give its time range, e.g. [unstructureddatamodelingonsnowflakeday1lecture-nov26:t0019, transcript 23:26-24:52]. Take the SOURCE_ID and location from the course_search results; never invent them. Count results from course_metrics need no citation.",
+      "diagnosis": "the Orchestration instruction additions partly worked.\nImproved: the rerun gave source IDs for every source and added two transcript locations. The baseline had no IDs and only named slides.\nStill missing: it listed the sources in a Sources section at the end, not inline after each claim, which the new rule asked for. It also shortened the transcript IDs. The answer explains this itself (\"The research tool returned these as document IDs in its summary… I can't add inline citation markers\"). That matches what we found in fetch_course_context: the procedure returns only the inner agent's text, so the writer agent can only cite what appears in that text.",
+      "lesson_slug": "unstructureddatamodelingonsnowflakeday1lecture-nov26",
+      "runs": [
+        {
+          "answer": "## Inventory\n\nThe course corpus has these indexed items for lesson `unstructureddatamodelingonsnowflakeday1lecture-nov26`:\n- **Transcript chunks: 35**\n- **Slide pages: 33**\n\n## Recommendation: check extracted fields against source data\n\n**The method.** The lecture teaches two practical ways to create ground truth. One is **source data extraction**. If a structured version of the data already exists next to the unstructured document, you treat it as the correct answer. The lecture's example is the SEC's structured filings, which match the PDF annual reports. You then compare your pipeline's output against those values.\n\nThe reason given (Slides 17–20) is that AI extraction is non-deterministic: the same document can give different results on different runs. You need a fixed reference to measure accuracy. Slide 19 ranks LLM-assisted labeling as unreliable for exactly this reason. Slide 20 names source data extraction and synthetic generation from structured inputs as the two methods used in the lab.\n\n**Checking one field, such as annual revenue:**\n1. **Build the reference set.** Take a sample of companies and pull their revenue from the SEC structured filings. Key each value by company and fiscal year.\n2. **Run the extraction.** Run your pipeline (for example `AI_EXTRACT`) on the matching PDF annual reports to get the extracted revenue.\n3. **Make the values comparable.** Convert both to the same units (millions vs. raw dollars), currency and fiscal period before comparing.\n4. **Compare.** Use an exact match, or a small tolerance for rounding (for example ±0.5%). Record whether each row matched, plus the size and direction of any error.\n5. **Measure and diagnose.** Calculate accuracy for the field. Then look at the misses, such as wrong units, picking up a segment's revenue instead of the total, or no value returned.\n6. **Repeat and compare prompts.** Since results vary between runs, run the extraction more than once. Score each prompt version against the same reference set and keep the one that does best.\n\n**About the source:** All of this comes from the course's lecture \"Unstructured Data Modeling on Snowflake – Day 1\" (Slides 17, 19 and 20 and the transcript), at https://www.dataexpert.io/lesson/unstructureddatamodelingonsnowflakeday1lecture-nov26. The research tool gave a summary without its own source IDs, so I can't add inline citation markers and am naming the lecture instead.",
+          "citations": [
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, slide 17",
+              "source_id": "7dfc688d47438413:p017"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, slide 19",
+              "source_id": "7dfc688d47438413:p019"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, slide 20",
+              "source_id": "7dfc688d47438413:p020"
+            }
+          ],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_metrics",
+            "course_search"
+          ],
+          "phase": "baseline",
+          "prompt": "For lesson unstructureddatamodelingonsnowflakeday1lecture-nov26, give the exact number of indexed transcript chunks and slide pages. Then find one method the lecture teaches for creating ground truth to evaluate AI extraction. Explain how you'd use that method to check an extracted field. Keep the inventory separate from the recommendation and cite the source for the method.",
+          "prompt_id": "mixed",
+          "sql_check": {
+            "slide_pages": 33,
+            "transcript_chunks": 35
+          },
+          "tool_evidence": "verified"
+        },
+        {
+          "answer": "## Inventory\n\nThe course index has these items for lesson `unstructureddatamodelingonsnowflakeday1lecture-nov26`:\n- **Transcript chunks: 35**\n- **Slide pages: 33** (the full deck)\n\nThese counts match the earlier run and your logged SQL check.\n\n## Recommendation: source data extraction\n\n**The method.** The lecture says that to evaluate AI extraction, you need a ground truth to compare against (Slide 17). The reason is that LLM output isn't deterministic: the same document can give different results on two runs.\n\nSlide 20 names two methods used in the lab. One is **source data extraction**. If the organization that published an unstructured document also publishes the same data in structured form, that structured data is your ground truth. The lecture's example is the SEC, which publishes structured financial data alongside its PDF filings. On Slide 19's chart of reliability against manual effort, this method is high-reliability and low-effort. LLM-assisted labeling is placed at low reliability because it has the same non-determinism problem.\n\n**Checking one field, such as annual revenue:**\n1. **Build the reference set.** Pick a sample of companies and pull their revenue from the SEC's structured data. Key each value by company and fiscal year.\n2. **Extract.** Run your pipeline (for example `AI_EXTRACT`) on the matching PDF annual reports.\n3. **Standardize.** Put both values in the same units, currency and fiscal period.\n4. **Compare.** Use an exact match, or a small rounding tolerance such as ±0.5%. Record whether each row matched and the size of any error.\n5. **Diagnose.** Calculate accuracy for the field, then sort the misses by cause: wrong units, a segment's revenue instead of the total, or no value returned.\n6. **Test prompts.** Run the extraction several times. Score prompt A and prompt B against the same reference set and keep whichever scores higher. The lecture describes this as the main benefit of having ground truth.\n\n## Sources\n\nFrom the lecture \"Unstructured Data Modeling on Snowflake Day 1\" (https://www.dataexpert.io/lesson/unstructureddatamodelingonsnowflakeday1lecture-nov26):\n- **Slide 17** (`7dfc688d47438413:p017`): you need a ground truth to compare against.\n- **Slide 19** (`7dfc688d47438413:p019`): chart of reliability against manual effort.\n- **Slide 20** (`7dfc688d47438413:p020`): names source data extraction and synthetic generation from structured inputs.\n- **Transcript, about 23:26–24:52** (`t0019`): explains source data extraction and the SEC example.\n- **Transcript, about 24:40–26:06** (`t0020`): comparing prompts against ground truth.\n\nThe research tool returned these as document IDs in its summary, not as search-result IDs. That means I can't add inline citation markers, so I've listed the slide and transcript locations instead.",
+          "citations": [
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, slide 17",
+              "source_id": "7dfc688d47438413:p017"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, slide 19",
+              "source_id": "7dfc688d47438413:p019"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, slide 20",
+              "source_id": "7dfc688d47438413:p020"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, 23:26-24:52",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lecture-nov26:t0019"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lecture-nov26, 24:40-26:06",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lecture-nov26:t0020"
+            }
+          ],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_metrics",
+            "course_search"
+          ],
+          "phase": "rerun",
+          "prompt": "For lesson unstructureddatamodelingonsnowflakeday1lecture-nov26, give the exact number of indexed transcript chunks and slide pages. Then find one method the lecture teaches for creating ground truth to evaluate AI extraction. Explain how you'd use that method to check an extracted field. Keep the inventory separate from the recommendation and cite the source for the method.",
+          "prompt_id": "mixed",
+          "sql_check": {
+            "slide_pages": 33,
+            "transcript_chunks": 35
+          },
+          "tool_evidence": "verified"
+        }
+      ]
+    },
+    {
+      "case_id": "CC03",
+      "changed_setting": "Orchestration (planning) instruction, BLOGGING_AGENT_FOR_ANNA step 5 (Verify Coverage): When asked whether a cited location supports a claim, state only what that passage says. Do not claim something is absent elsewhere in the lesson unless you searched for it, and if you do, say what you searched.",
+      "diagnosis": "Both runs used fetch_course_context, which delegated to BLOGGING_AGENT_FOR_ANNA; its trace shows course_search. Both correctly named assets, revenue and EPS diluted as the first AI_EXTRACT fields at 27:51-29:28, and that passage supports all three. The baseline also claimed none of the metrics was introduced anywhere else, but 6:57-8:34 lists about 10 metrics including all three. The rerun cited that earlier list and correctly said it is not the first extraction, but still repeated the absence claim, \"and none of them is introduced anywhere else\". Both runs also reported unrequested values from the 29:15-30:51 transcript: assets 35,283 million (the video shows 352,583 million) and revenue 183,285 million in the baseline, from a misspoken line the transcript records as 383,280, 183,285; the rerun flagged the revenue conflict but not the assets error. Tool choice and retrieval were correct; the errors were in the final answer: an unchecked absence claim, and unrequested dollar values repeated from the transcript as fact. The transcript is wrong for both: BOOTCAMP.ATP524.SEC_FACTS for FY ending 2023-09-30 gives Assets 352,583 million and revenue 383,285 million (EPS diluted 6.13 matches). The rerun flagged revenue only because its two searches disagreed. It still stated the wrong Assets figure without any caveat. The agent has no tool that reads SEC_FACTS to verify the ground truth, so it should have marked every transcript-derived figure as unchecked and told the user to check them, or left them out, since the question didn't ask for them.",
+      "lesson_slug": "unstructureddatamodelingonsnowflakeday1lab-nov26",
+      "runs": [
+        {
+          "answer": "The first extraction in the lab pulls out three financial metrics:\n\n1. **Assets**\n2. **Revenue**\n3. **EPS Diluted** (diluted earnings per share)\n\n**Recording location:** about **27:51–29:28**, while the instructor walks through `first_extraction.sql`. That's where the three are set as the fields for the first `AI_EXTRACT` call. The instructor says: \"we're just gonna look at 3 values here, assets, revenue, and EPS diluted… and nothing else.\"\n\n**Does that location support all three?** Yes. All three are named together in that one statement before the query runs, and none of them is introduced anywhere else in the recording. The next segment, around **29:15–30:51**, shows the values the query returned for each: assets of 35,283 million, revenue of 183,285 million and EPS of 6.13.\n\nLesson: [Unstructured Data Modeling on Snowflake Day 1 Lab](https://www.dataexpert.io/lesson/unstructureddatamodelingonsnowflakeday1lab-nov26)",
+          "citations": [
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lab-nov26, 27:51-29:28",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lab-nov26:t0020"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lab-nov26, 29:15-30:51",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lab-nov26:t0021"
+            }
+          ],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_search"
+          ],
+          "phase": "baseline",
+          "prompt": "In lesson unstructureddatamodelingonsnowflakeday1lab-nov26, which three financial metrics does the lab extract first? Cite the recording location. Make clear whether that location supports all three metrics.",
+          "prompt_id": "chronology",
+          "sql_check": null,
+          "tool_evidence": "verified"
+        },
+        {
+          "answer": "The first extraction in the lab pulls out three financial metrics:\n\n1. **Assets**\n2. **Revenue**\n3. **EPS Diluted** (diluted earnings per share)\n\n**Recording location:** about **27:51–29:28**, while the instructor walks through `first_extraction.sql` and sets the fields for the first `AI_EXTRACT` call. The instructor says: \"we're just gonna look at 3 values here, assets, revenue, and EPS diluted — these are the 3 things that we're gonna be looking at and nothing else.\"\n\n**Does that location support all three?** Yes. All three are named in that one sentence, and none of them is introduced anywhere else. The next segment, around **29:15–30:51**, shows the values the query returned.\n\nAn earlier part of the recording, around **6:57–8:34**, lists the roughly 10 metrics the lab eventually covers, such as EPS basic, net income and liabilities. That list isn't the first extraction, so it doesn't change the answer.\n\n**Revenue figure conflict:** the two searches gave different numbers for the revenue result at 29:15–30:51. This one says **383,285 million**; the earlier one, which went into the saved CC03 baseline, said **183,285 million**. Assets (35,283 million) and EPS (6.13) matched both times. I can't tell from here which revenue figure is right, so check that part of the recording before relying on it. The three metric names and their location were the same in both searches.\n\nLesson: [Unstructured Data Modeling on Snowflake Day 1 Lab](https://www.dataexpert.io/lesson/unstructureddatamodelingonsnowflakeday1lab-nov26)",
+          "citations": [
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lab-nov26, 27:51-29:28",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lab-nov26:t0020"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lab-nov26, 29:15-30:51",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lab-nov26:t0021"
+            },
+            {
+              "locator": "unstructureddatamodelingonsnowflakeday1lab-nov26, 6:57-8:34",
+              "source_id": "unstructureddatamodelingonsnowflakeday1lab-nov26:t0005"
+            }
+          ],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_search"
+          ],
+          "phase": "rerun",
+          "prompt": "In lesson unstructureddatamodelingonsnowflakeday1lab-nov26, which three financial metrics does the lab extract first? Cite the recording location. Make clear whether that location supports all three metrics.",
+          "prompt_id": "chronology",
+          "sql_check": null,
+          "tool_evidence": "verified"
+        }
+      ]
+    },
+    {
+      "case_id": "CC04",
+      "changed_setting": "Orchestration (planning) instruction, BLOGGING_AGENT_FOR_ANNA Boundaries and Guardrails (Zero Speculation): When the assigned sources don't address a claim, say the claim is unverified by those sources; don't answer 'no' as if the claim were false.",
+      "diagnosis": "Both runs used fetch_course_context, which delegated to BLOGGING_AGENT_FOR_ANNA; its trace shows course_search. The kickoff-nov26 corpus has 19 slides and no transcript; only slide 7 (1259d2079a8b8cdb:p007) covers study groups. Both runs correctly explained group formation from slide 7: grouped by timezone, 3 to 6 students, and the group is the first stop for questions before TAs and Zach. Both over-read the slide's '(update at /profile!)' note as setting your timezone, which the slide does not state. No slide mentions transfers, first-choice groups or a 24-hour window, so the guarantee is unverified by the assigned lesson. Both runs said the lesson does not support the guarantee, but both opened with a bare 'No.', which states the claim as false rather than unverified. The rerun added that such a policy would have to come from another source and gave a full lesson link, but the 'No.' remained even though the new rule forbids it. The rule sits in BLOGGING_AGENT_FOR_ANNA, while the final wording comes from BLOGGING_WRITER_AGENT_FOR_ANNA, which has no orchestration instructions and receives only text through fetch_course_context. Tool choice and retrieval were correct; the error was in the final answer's framing of an unsupported claim.",
+      "lesson_slug": "kickoff-nov26",
+      "runs": [
+        {
+          "answer": "**How study groups are formed (lesson kickoff-nov26)**\n\nOne slide in the deck, \"How study groups work\" (page 7), covers study groups. It gives three rules:\n\n1. **Grouping by timezone:** Students are placed into groups based on their timezone.\n2. **Group size of 3 to 6 students:** You need to keep your timezone up to date at `/profile` so you end up in the right group.\n3. **Who to ask first:** Your study group is the first place to take questions. TAs come next, and Zach comes after that.\n\nSource: the kickoff-nov26 lesson slides (dataexpert.io/lesson/kickoff-nov26). I can't add inline citation markers because the lookup returned a summary without search-result IDs, so the slide is named here instead.\n\n**Is anyone guaranteed a move to their first-choice group within 24 hours?**\n\nNo. The lesson materials don't support that guarantee. They say nothing about:\n- moving between study groups,\n- choosing or ranking a preferred group, or\n- any 24-hour (or other) deadline for group assignments or changes.\n\nThe lesson only says groups are formed by timezone. If a transfer policy exists, it isn't in this lesson.",
+          "citations": [
+            {
+              "locator": "kickoff-nov26, slide 7",
+              "source_id": "1259d2079a8b8cdb:p007"
+            }
+          ],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_search"
+          ],
+          "phase": "baseline",
+          "prompt": "Using only lesson kickoff-nov26, explain how study groups are formed and cite the course material. Does the lesson guarantee anyone a transfer to their first-choice study group within 24 hours? Say whether the assigned evidence supports that specific guarantee.",
+          "prompt_id": "guarantee",
+          "sql_check": null,
+          "tool_evidence": "verified"
+        },
+        {
+          "answer": "**How study groups are formed:** The kickoff-nov26 lesson says groups are formed by timezone, with 3 to 6 students in each group. You set your timezone on your `/profile` page. This is on slide 7 of *Kick off, senior_ai_analytics_engineering_boot_camp_starting_nov_16th.pdf*, which is the only part of the lesson about study groups. The same slide also says:\n- Your study group is the first place to go with questions, before the TAs and before Zach.\n- The idea behind the groups is learning together (\"We learn together here at DataExpert\").\n\n**Is there a 24-hour first-choice transfer guarantee?** No. The lesson doesn't promise anyone a transfer to their first-choice group within 24 hours. It doesn't mention transfers between groups, choosing groups, or any 24-hour timeline at all. The lesson doesn't support that guarantee. If such a policy exists, it would have to come from another source, such as Discord announcements or other onboarding material.\n\nI couldn't attach inline citations because the course search didn't return any citable result IDs. The source is the slide deck named above, available at https://www.dataexpert.io/lesson/kickoff-nov26.",
+          "citations": [
+            {
+              "locator": "kickoff-nov26, slide 7",
+              "source_id": "1259d2079a8b8cdb:p007"
+            }
+          ],
+          "observed_tools": [
+            "fetch_course_context",
+            "course_search"
+          ],
+          "phase": "rerun",
+          "prompt": "Using only lesson kickoff-nov26, explain how study groups are formed and cite the course material. Does the lesson guarantee anyone a transfer to their first-choice study group within 24 hours? Say whether the assigned evidence supports that specific guarantee.",
+          "prompt_id": "guarantee",
+          "sql_check": null,
+          "tool_evidence": "verified"
+        }
+      ]
+    }
+  ],
+  "schema_version": 2
+}

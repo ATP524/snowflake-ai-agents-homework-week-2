@@ -1,0 +1,26 @@
+[
+ {
+  "source": "BOOTCAMP.ATP524_PRIVATE.DATAEXPERT_MCP",
+  "target_name": "DATAEXPERT_MCP",
+  "display_name": "DataExpert Blog by Anna Patrick",
+  "url": "https://www.dataexpert.io/api/v1/mcp",
+  "integration": "DATAEXPERT_MCP_INTEGRATION_ATP524",
+  "shared_in_source": false
+ },
+ {
+  "source": "BOOTCAMP.ATP524_PRIVATE.GITHUB_ATP_MCP",
+  "target_name": "GITHUB_ATP_MCP",
+  "display_name": "Personal GitHub MCP (ATP524)",
+  "url": "https://api.githubcopilot.com/mcp",
+  "integration": "GITHUB_ATP_MCP_INTEGRATION_ATP524",
+  "shared_in_source": false
+ },
+ {
+  "source": "BOOTCAMP.STUDENT_ZW.GITHUB_MCP",
+  "target_name": "GITHUB_MCP",
+  "display_name": "GitHub Repositories (Read Only)",
+  "url": "https://api.githubcopilot.com/mcp/x/repos/readonly",
+  "integration": "GITHUB_MCP_INTEGRATION",
+  "shared_in_source": true
+ }
+]

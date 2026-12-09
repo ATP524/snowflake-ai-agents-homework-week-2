@@ -1,0 +1,534 @@
+{
+ "PRIVATE__COURSE_AGENT_SPAN_LOG": {
+  "schema": "PRIVATE",
+  "name": "COURSE_AGENT_SPAN_LOG",
+  "kind": "table",
+  "columns": [
+   [
+    "AGENT_NAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "TRACE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SPAN_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SPAN_NAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "STARTED_AT_UTC",
+    "TIMESTAMP_NTZ(9)"
+   ],
+   [
+    "FINISHED_AT_UTC",
+    "TIMESTAMP_NTZ(9)"
+   ],
+   [
+    "LOGGED_AT",
+    "TIMESTAMP_LTZ(9)"
+   ]
+  ],
+  "files": [
+   "PRIVATE__COURSE_AGENT_SPAN_LOG.csv"
+  ]
+ },
+ "PRIVATE__HW_CASE_FILES": {
+  "schema": "PRIVATE",
+  "name": "HW_CASE_FILES",
+  "kind": "table",
+  "columns": [
+   [
+    "CASE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_SLUG",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "DIAGNOSIS",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "CHANGED_SETTING",
+    "VARCHAR(16777216)"
+   ]
+  ],
+  "files": [
+   "PRIVATE__HW_CASE_FILES.csv"
+  ]
+ },
+ "PRIVATE__HW_CASE_RUNS": {
+  "schema": "PRIVATE",
+  "name": "HW_CASE_RUNS",
+  "kind": "table",
+  "columns": [
+   [
+    "CASE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PROMPT_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PHASE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PROMPT",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "ANSWER",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "TOOL_EVIDENCE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "OBSERVED_TOOLS",
+    "ARRAY"
+   ],
+   [
+    "CITATIONS",
+    "ARRAY"
+   ],
+   [
+    "SQL_CHECK",
+    "OBJECT"
+   ]
+  ],
+  "files": [
+   "PRIVATE__HW_CASE_RUNS.csv"
+  ]
+ },
+ "PRIVATE__HW_REQUIRED_CASES": {
+  "schema": "PRIVATE",
+  "name": "HW_REQUIRED_CASES",
+  "kind": "view",
+  "columns": [
+   [
+    "CASE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_SLUG",
+    "VARCHAR(16777216)"
+   ]
+  ],
+  "files": [
+   "PRIVATE__HW_REQUIRED_CASES.csv"
+  ]
+ },
+ "LAB__API_RESPONSES": {
+  "schema": "LAB",
+  "name": "API_RESPONSES",
+  "kind": "table",
+  "columns": [
+   [
+    "RUN_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "ENDPOINT",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "FETCHED_AT",
+    "TIMESTAMP_TZ(9)"
+   ],
+   [
+    "PAYLOAD",
+    "VARIANT"
+   ]
+  ],
+  "files": [
+   "LAB__API_RESPONSES.csv"
+  ]
+ },
+ "LAB__COURSE_AGENT_SPAN_LOG": {
+  "schema": "LAB",
+  "name": "COURSE_AGENT_SPAN_LOG",
+  "kind": "table",
+  "columns": [
+   [
+    "AGENT_NAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "TRACE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SPAN_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SPAN_NAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "STARTED_AT_UTC",
+    "TIMESTAMP_NTZ(9)"
+   ],
+   [
+    "FINISHED_AT_UTC",
+    "TIMESTAMP_NTZ(9)"
+   ],
+   [
+    "LOGGED_AT",
+    "TIMESTAMP_LTZ(9)"
+   ]
+  ],
+  "files": [
+   "LAB__COURSE_AGENT_SPAN_LOG.csv"
+  ]
+ },
+ "LAB__SEARCH_CORPUS": {
+  "schema": "LAB",
+  "name": "SEARCH_CORPUS",
+  "kind": "table",
+  "columns": [
+   [
+    "SOURCE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SOURCE_TYPE",
+    "VARCHAR(10)"
+   ],
+   [
+    "LESSON_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "LESSON_SLUG",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "CITATION",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SEARCH_TEXT",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "START_SECONDS",
+    "FLOAT"
+   ],
+   [
+    "END_SECONDS",
+    "FLOAT"
+   ],
+   [
+    "DECK_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PAGE_NUMBER",
+    "NUMBER(38,0)"
+   ],
+   [
+    "FAQ_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "SOURCE_FILENAME",
+    "VARCHAR(16777216)"
+   ]
+  ],
+  "files": [
+   "LAB__SEARCH_CORPUS.csv"
+  ]
+ },
+ "LAB__SLIDE_DECKS": {
+  "schema": "LAB",
+  "name": "SLIDE_DECKS",
+  "kind": "table",
+  "columns": [
+   [
+    "RUN_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "DECK_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "LESSON_SLUG",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SOURCE_URL",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SOURCE_FILENAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "STAGE_PATH",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "FILE_BYTES",
+    "NUMBER(38,0)"
+   ],
+   [
+    "SHA256",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PDF_TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PDF_AUTHOR",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PDF_PAGE_COUNT",
+    "NUMBER(38,0)"
+   ],
+   [
+    "PDF_CREATED_AT",
+    "TIMESTAMP_TZ(9)"
+   ],
+   [
+    "PDF_METADATA",
+    "VARIANT"
+   ],
+   [
+    "FETCHED_AT",
+    "TIMESTAMP_TZ(9)"
+   ]
+  ],
+  "files": [
+   "LAB__SLIDE_DECKS.csv"
+  ]
+ },
+ "LAB__SLIDE_PAGES": {
+  "schema": "LAB",
+  "name": "SLIDE_PAGES",
+  "kind": "table",
+  "columns": [
+   [
+    "SLIDE_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "DECK_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "LESSON_SLUG",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SOURCE_FILENAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SOURCE_URL",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "STAGE_PATH",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SHA256",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PDF_TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PDF_AUTHOR",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PDF_CREATED_AT",
+    "TIMESTAMP_TZ(9)"
+   ],
+   [
+    "PAGE_COUNT",
+    "NUMBER(38,0)"
+   ],
+   [
+    "PAGE_INDEX",
+    "NUMBER(38,0)"
+   ],
+   [
+    "PAGE_NUMBER",
+    "NUMBER(38,0)"
+   ],
+   [
+    "CONTENT",
+    "VARCHAR(16777216)"
+   ]
+  ],
+  "files": [
+   "LAB__SLIDE_PAGES.csv"
+  ]
+ },
+ "LAB__TRANSCRIPT_CHUNKS": {
+  "schema": "LAB",
+  "name": "TRANSCRIPT_CHUNKS",
+  "kind": "table",
+  "columns": [
+   [
+    "CHUNK_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "LESSON_SLUG",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "LESSON_TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "CHUNK_INDEX",
+    "NUMBER(38,0)"
+   ],
+   [
+    "START_CHAR",
+    "NUMBER(9,0)"
+   ],
+   [
+    "END_CHAR",
+    "NUMBER(20,0)"
+   ],
+   [
+    "START_SECONDS",
+    "FLOAT"
+   ],
+   [
+    "END_SECONDS",
+    "FLOAT"
+   ],
+   [
+    "CHUNK_TEXT",
+    "VARCHAR(16777216)"
+   ]
+  ],
+  "files": [
+   "LAB__TRANSCRIPT_CHUNKS.csv"
+  ]
+ },
+ "LAB__LATEST_API_RESPONSES": {
+  "schema": "LAB",
+  "name": "LATEST_API_RESPONSES",
+  "kind": "view",
+  "columns": [
+   [
+    "RUN_ID",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "ENDPOINT",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "FETCHED_AT",
+    "TIMESTAMP_TZ(9)"
+   ],
+   [
+    "PAYLOAD",
+    "VARIANT"
+   ]
+  ],
+  "files": [
+   "LAB__LATEST_API_RESPONSES.csv"
+  ]
+ },
+ "LAB__LESSONS": {
+  "schema": "LAB",
+  "name": "LESSONS",
+  "kind": "view",
+  "columns": [
+   [
+    "LESSON_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "SLUG",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "TITLE",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "DESCRIPTION",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "PROGRAM_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "MODULE_ID",
+    "NUMBER(38,0)"
+   ],
+   [
+    "MODULE_NAME",
+    "VARCHAR(16777216)"
+   ],
+   [
+    "SORT_ORDER",
+    "NUMBER(38,0)"
+   ],
+   [
+    "HAS_SLIDES",
+    "BOOLEAN"
+   ],
+   [
+    "DURATION_SECONDS",
+    "NUMBER(38,0)"
+   ],
+   [
+    "DATE_RECORDED",
+    "VARCHAR(16777216)"
+   ]
+  ],
+  "files": [
+   "LAB__LESSONS.csv"
+  ]
+ }
+}

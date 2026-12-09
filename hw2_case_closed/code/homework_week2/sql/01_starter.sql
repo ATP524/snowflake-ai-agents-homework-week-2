@@ -1,3 +1,10 @@
+USE ROLE AI_AGENTS_ATP524;
+USE SECONDARY ROLES NONE;
+USE WAREHOUSE compute_wh;
+USE DATABASE bootcamp;
+USE SCHEMA BOOTCAMP.ATP524_PRIVATE;
+
+
 -- Select your assigned role, warehouse, and private schema before running.
 SELECT CURRENT_ROLE(), CURRENT_WAREHOUSE(), CURRENT_DATABASE(), CURRENT_SCHEMA();
 
